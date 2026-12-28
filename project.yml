@@ -1,0 +1,41 @@
+name: iPadNAS
+options:
+  bundleIdPrefix: com.local
+  deploymentTarget:
+    iOS: "16.0"
+  xcodeVersion: "16.0"
+  generateEmptyDirectories: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    TARGETED_DEVICE_FAMILY: "2" # iPad only (change to "1,2" for iPhone+iPad)
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+
+targets:
+  iPadNAS:
+    type: application
+    platform: iOS
+    sources:
+      - path: iPadNAS
+        excludes:
+          - "WebUI/**"
+      - path: iPadNAS/WebUI
+        type: folder
+        buildPhase: resources
+    info:
+      path: iPadNAS/Info.plist
+    entitlements:
+      path: iPadNAS/iPadNAS.entitlements
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.local.ipadnas
+        INFOPLIST_FILE: iPadNAS/Info.plist
+        CODE_SIGN_ENTITLEMENTS: iPadNAS/iPadNAS.entitlements
+        ENABLE_PREVIEWS: NO
+        GENERATE_INFOPLIST_FILE: NO
+        SUPPORTS_MACCATALYST: NO
+        LD_RUNPATH_SEARCH_PATHS:
+          - "$(inherited)"
+          - "@executable_path/Frameworks"

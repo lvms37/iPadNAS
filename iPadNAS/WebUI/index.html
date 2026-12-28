@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>iPadNAS</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Login View -->
+  <div id="login-view" class="login-screen hidden">
+    <div class="login-card">
+      <div class="logo-mark">iPadNAS</div>
+      <p class="subtitle">개인 클라우드 드라이브</p>
+      <form id="login-form">
+        <input id="login-password" type="password" placeholder="관리자 비밀번호 입력" autocomplete="current-password" required />
+        <button type="submit" class="btn primary full">로그인</button>
+      </form>
+      <p id="login-error" class="error-text"></p>
+    </div>
+  </div>
+
+  <!-- Main Drive View -->
+  <div id="app-view" class="app-layout hidden">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="dot"></span>
+        <span>iPadNAS</span>
+      </div>
+
+      <button id="btn-upload-side" class="btn primary full">+ 파일 업로드</button>
+      <input id="file-input" type="file" multiple hidden />
+
+      <nav class="nav">
+        <button class="nav-item active" data-view="drive">내 드라이브</button>
+        <button class="nav-item" data-view="trash">휴지통</button>
+      </nav>
+
+      <div class="storage-box">
+        <div class="storage-label">
+          <span>저장공간</span>
+          <span id="storage-percent">0%</span>
+        </div>
+        <div class="progress-track">
+          <div id="storage-bar" class="progress-fill" style="width: 0%"></div>
+        </div>
+        <div id="storage-detail" class="storage-detail">계산 중...</div>
+      </div>
+
+      <button id="btn-logout" class="btn ghost full">로그아웃</button>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="search-wrap">
+          <input id="search-input" type="search" placeholder="파일 또는 폴더 검색..." />
+        </div>
+        <div class="topbar-actions">
+          <button id="btn-new-folder" class="btn">새 폴더</button>
+          <button id="btn-upload-top" class="btn primary">업로드</button>
+          <button id="btn-view-toggle" class="btn" title="보기 전환">리스트</button>
+        </div>
+      </header>
+
+      <div class="subbar">
+        <div id="breadcrumbs" class="breadcrumbs"></div>
+        <div id="trash-actions" class="hidden">
+          <button id="btn-empty-trash" class="btn danger">휴지통 비우기</button>
+        </div>
+      </div>
+
+      <section id="drop-zone" class="content-area">
+        <div id="file-container" class="file-grid"></div>
+        <div id="empty-state" class="empty-state hidden">표시할 항목이 없습니다. 파일을 드래그해서 업로드해 보세요.</div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Preview Modal -->
+  <div id="preview-modal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="preview-title">미리보기</h3>
+        <div class="modal-actions">
+          <a id="preview-download" class="btn" href="#" download>다운로드</a>
+          <button id="preview-close" class="btn">닫기</button>
+        </div>
+      </div>
+      <div id="preview-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+name: Build Unsigned iPadOS IPA
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build-ipa:
+    runs-on: macos-15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Select Xcode 16
+        run: |
+          if [ -d "/Applications/Xcode_16.2.app" ]; then
+            sudo xcode-select -s /Applications/Xcode_16.2.app
+          fi
+          xcodebuild -version
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Build iPadNAS (unsigned for Sideloadly / AltStore / SideStore)
+        run: |
+          xcodebuild build \
+            -project iPadNAS.xcodeproj \
+            -scheme iPadNAS \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build/DerivedData \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY=""
+
+      - name: Package unsigned .ipa
+        run: |
+          mkdir -p build/Payload
+          cp -r build/DerivedData/Build/Products/Release-iphoneos/iPadNAS.app build/Payload/
+          cd build
+          zip -r iPadNAS.ipa Payload
+
+      - name: Upload iPadNAS.ipa artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: iPadNAS-unsigned-ipa
+          path: build/iPadNAS.ipa
+          retention-days: 30
